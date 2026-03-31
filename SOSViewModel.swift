@@ -37,16 +37,16 @@ final class SOSViewModel: ObservableObject {
     // MARK: - Computed
 
     var currentPuzzle: Puzzle { puzzles[puzzleIndex] }
+    var streak: Int { store.streak }
 
-    /// Phase label derived from current time — used in the Claude prompt.
+    /// Phase label derived from current phase progress — used in the Claude prompt.
     var phaseLabel: String {
-        let hour = Calendar.current.component(.hour, from: Date())
-        switch hour {
-        case 21:   return "kitchen cleanup"
-        case 22:   return "piano"
-        case 23:   return "wind-down"
-        default:   return "wind-down"
-        }
+        let f = store.phaseFlags
+        if !f.kitchenClosed { return "kitchen cleanup" }
+        if !f.teethBrushed  { return "brushing teeth" }
+        if !f.laptopLocked  { return "couch time" }
+        if !f.atPiano       { return "piano" }
+        return "wind-down"
     }
 
     // MARK: - Actions
@@ -94,7 +94,6 @@ final class SOSViewModel: ObservableObject {
 
     func markSurvived() {
         timerTask?.cancel()
-        store.closeOutNight()
         step = .won
     }
 

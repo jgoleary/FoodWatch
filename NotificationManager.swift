@@ -25,6 +25,7 @@ final class NotificationManager {
 
         for spec in schedule {
             let content = UNMutableNotificationContent()
+            content.title = "Evening Watch"
             content.body = spec.body
             content.sound = .default
 

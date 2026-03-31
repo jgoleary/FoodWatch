@@ -272,10 +272,10 @@ struct SOSView: View {
                 .font(.system(size: 64))
                 .foregroundStyle(.green)
 
-            Text("\(StreakStore.shared.streak)")
+            Text("\(vm.streak)")
                 .font(.system(size: 80, weight: .bold, design: .rounded))
                 .foregroundStyle(.white)
-                .accessibilityLabel("\(StreakStore.shared.streak) nights clean")
+                .accessibilityLabel("\(vm.streak) nights clean")
 
             Text("Clean nights. You chose yourself tonight.")
                 .font(.headline)

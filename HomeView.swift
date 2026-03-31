@@ -64,7 +64,7 @@ struct HomeView: View {
         VStack(spacing: 0) {
             ForEach(vm.phaseItems) { item in
                 PhaseRowView(item: item) {
-                    guard item.status != .done else { return }
+                    guard item.status == .active else { return }
                     vm.confirmPhase(item.phase)
                 }
                 if item.phase != .inBed {
