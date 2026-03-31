@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import UIKit
 
@@ -23,9 +24,13 @@ final class HomeViewModel: ObservableObject {
     @Published var showSOS = false
 
     private let store: StreakStore
+    private var cancellables = Set<AnyCancellable>()
 
     init(store: StreakStore = .shared) {
         self.store = store
+        store.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
     }
 
     var streak: Int { store.streak }

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 
 // MARK: - SOSStep
@@ -25,9 +26,13 @@ final class SOSViewModel: ObservableObject {
 
     private var timerTask: Task<Void, Never>?
     private let store: StreakStore
+    private var cancellables = Set<AnyCancellable>()
 
     init(store: StreakStore = .shared) {
         self.store = store
+        store.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
     }
 
     deinit {
