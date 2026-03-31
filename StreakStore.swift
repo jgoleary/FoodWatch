@@ -1,0 +1,106 @@
+import Foundation
+
+// MARK: - Phase enum
+
+enum Phase: String, CaseIterable, Codable {
+    case kitchenClosed
+    case teethBrushed
+    case laptopLocked
+    case atPiano
+    case inBed
+}
+
+// MARK: - PhaseFlags
+
+struct PhaseFlags: Codable, Equatable {
+    var kitchenClosed: Bool = false
+    var teethBrushed: Bool = false
+    var laptopLocked: Bool = false
+    var atPiano: Bool = false
+    var inBed: Bool = false
+    var slipLogged: Bool = false
+}
+
+// MARK: - StreakStore
+
+final class StreakStore: ObservableObject {
+    static let shared = StreakStore()
+
+    private let defaults = UserDefaults.standard
+
+    private enum Keys {
+        static let streak = "streak"
+        static let lastCleanDate = "lastCleanDate"
+        static let phaseFlags = "phaseFlags"
+        static let phaseDate = "phaseDate"
+    }
+
+    @Published private(set) var streak: Int {
+        didSet { defaults.set(streak, forKey: Keys.streak) }
+    }
+
+    @Published private(set) var phaseFlags: PhaseFlags {
+        didSet {
+            if let data = try? JSONEncoder().encode(phaseFlags) {
+                defaults.set(data, forKey: Keys.phaseFlags)
+            }
+        }
+    }
+
+    private(set) var lastCleanDate: Date? {
+        get { defaults.object(forKey: Keys.lastCleanDate) as? Date }
+        set { defaults.set(newValue, forKey: Keys.lastCleanDate) }
+    }
+
+    /// Date the current phase session was started — used to detect new days.
+    private var phaseDate: Date? {
+        get { defaults.object(forKey: Keys.phaseDate) as? Date }
+        set { defaults.set(newValue, forKey: Keys.phaseDate) }
+    }
+
+    private init() {
+        streak = defaults.integer(forKey: Keys.streak)
+        if let data = defaults.data(forKey: Keys.phaseFlags),
+           let flags = try? JSONDecoder().decode(PhaseFlags.self, from: data) {
+            phaseFlags = flags
+        } else {
+            phaseFlags = PhaseFlags()
+        }
+    }
+
+    // MARK: - Public API
+
+    func markPhaseComplete(_ phase: Phase) {
+        switch phase {
+        case .kitchenClosed:  phaseFlags.kitchenClosed = true
+        case .teethBrushed:   phaseFlags.teethBrushed = true
+        case .laptopLocked:   phaseFlags.laptopLocked = true
+        case .atPiano:
+            phaseFlags.atPiano = true
+            NotificationManager.shared.cancelPianoFollowUp()
+        case .inBed:          phaseFlags.inBed = true
+        }
+    }
+
+    func markSlip() {
+        phaseFlags.slipLogged = true
+        streak = 0
+    }
+
+    /// Call when the user confirms they are in bed. If no slip was logged,
+    /// increments streak, saves clean date, and resets all phase flags.
+    func closeOutNight() {
+        guard phaseFlags.inBed && !phaseFlags.slipLogged else { return }
+        streak += 1
+        lastCleanDate = Date()
+        phaseFlags = PhaseFlags()
+        phaseDate = Date()
+    }
+
+    /// Call on every app launch. Resets phase flags if it is a new calendar day.
+    func resetPhasesIfNewDay() {
+        if let date = phaseDate, Calendar.current.isDateInToday(date) { return }
+        phaseFlags = PhaseFlags()
+        phaseDate = Date()
+    }
+}
