@@ -70,8 +70,20 @@ final class HomeViewModel: ObservableObject {
     }
 
     func confirmPhase(_ phase: Phase) {
-        store.markPhaseComplete(phase)
-        let generator = UIImpactFeedbackGenerator(style: .medium)
-        generator.impactOccurred()
+        let flags = store.phaseFlags
+        let isDone: Bool
+        switch phase {
+        case .kitchenClosed: isDone = flags.kitchenClosed
+        case .teethBrushed:  isDone = flags.teethBrushed
+        case .laptopLocked:  isDone = flags.laptopLocked
+        case .atPiano:       isDone = flags.atPiano
+        case .inBed:         isDone = flags.inBed
+        }
+        if isDone {
+            store.unmarkPhaseComplete(phase)
+        } else {
+            store.markPhaseComplete(phase)
+        }
+        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
     }
 }

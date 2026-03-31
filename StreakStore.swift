@@ -83,6 +83,16 @@ final class StreakStore: ObservableObject {
         }
     }
 
+    func unmarkPhaseComplete(_ phase: Phase) {
+        switch phase {
+        case .kitchenClosed: phaseFlags.kitchenClosed = false
+        case .teethBrushed:  phaseFlags.teethBrushed  = false
+        case .laptopLocked:  phaseFlags.laptopLocked  = false
+        case .atPiano:       phaseFlags.atPiano        = false
+        case .inBed:         phaseFlags.inBed          = false
+        }
+    }
+
     func markSlip() {
         phaseFlags.slipLogged = true
         streak = 0

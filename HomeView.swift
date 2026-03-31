@@ -64,7 +64,7 @@ struct HomeView: View {
         VStack(spacing: 0) {
             ForEach(vm.phaseItems) { item in
                 PhaseRowView(item: item) {
-                    guard item.status == .active else { return }
+                    guard item.status != .pending else { return }
                     vm.confirmPhase(item.phase)
                 }
                 if item.phase != .inBed {
@@ -134,7 +134,7 @@ private struct PhaseRowView: View {
             .padding(.horizontal, 16)
             .contentShape(Rectangle())
         }
-        .disabled(item.status == .done)
+        .disabled(item.status == .pending)
         .accessibilityLabel("\(item.name), \(item.time), \(accessibilityStatus)")
     }
 
