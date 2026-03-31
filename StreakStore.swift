@@ -23,6 +23,7 @@ struct PhaseFlags: Codable, Equatable {
 
 // MARK: - StreakStore
 
+@MainActor
 final class StreakStore: ObservableObject {
     static let shared = StreakStore()
 
