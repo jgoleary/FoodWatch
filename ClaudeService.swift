@@ -107,6 +107,16 @@ actor ClaudeService {
         return text
     }
 
+    private static let angles: [String] = [
+        "Zoom out. Write about who they're becoming over weeks and months — not about tonight specifically.",
+        "Be direct. Name exactly what's happening: the craving, what's driving it, and what giving in actually costs.",
+        "Be curious. Invite them to notice what they're really looking for right now — and whether food will actually give it to them.",
+        "Make the streak feel real. They're close to something they've earned. Make it feel stupid to lose it over a craving that'll pass in ten minutes.",
+        "Acknowledge it's hard. It's late, they're tired, and the fact they opened this app says something. Build on that.",
+        "Challenge them. They're more capable than they're giving themselves credit for right now. Say so.",
+        "Focus on tomorrow morning. Describe the specific feeling of waking up having held the line — and contrast it with the alternative.",
+    ]
+
     private func buildPrompt(streak: Int, trigger: String, phase: String) -> String {
         let timeString: String = {
             let f = DateFormatter()
@@ -114,22 +124,24 @@ actor ClaudeService {
             return f.string(from: Date())
         }()
 
+        let angle = ClaudeService.angles.randomElement()!
+
         return """
-        You are the Evening Watch app's accountability coach. The user is about to snack late at night.
+        You are the voice of Evening Watch, a late-night accountability app. The user is standing in their kitchen at \(timeString), about to eat something they don't want to eat.
 
         Context:
-        - Current time: \(timeString)
-        - Phase: \(phase)
         - Clean streak: \(streak) nights
         - Trigger: \(trigger)
+        - Phase: \(phase)
 
-        Write 3-4 sentences that:
-        1. Acknowledge their streak and affirm they are strong enough to get through this
-        2. Name the real cost of eating: a few minutes of relief, then feeling physically and emotionally worse
-        3. Name the real reward of not eating: genuine pride and getting healthier over time
-        4. Feel personal and direct — not like a generic app notification
+        Approach: \(angle)
 
-        Tone: warm but firm. No bullet points. No lists. Speak directly to them in second person.
+        Write 2-4 sentences. Rules:
+        - No opening that leads with the streak count ("You've made it X nights" as an opener is forbidden)
+        - No bullet points, no lists, no em-dashes
+        - Don't summarize what you're about to say — just say it
+        - Don't sound like an app notification or a self-help book
+        - Second person, present tense, human voice
         """
     }
 }
