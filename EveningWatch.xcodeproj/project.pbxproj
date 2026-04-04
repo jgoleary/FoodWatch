@@ -8,8 +8,10 @@
 
 /* Begin PBXBuildFile section */
 		08EF382A51708D23A7345AA3 /* SOSViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */; };
+		0C96608FFA90CD2AD4C01B86 /* PuzzleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0A3A66B4EE1AD0360811D3 /* PuzzleTests.swift */; };
 		130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E5409FF40ECF843C3441F /* HomeViewModel.swift */; };
 		1810AB157472D711F21E9400 /* PuzzleBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634CDD89B41E1E2CD88A8B19 /* PuzzleBank.swift */; };
+		1A23DAEB1FD4F65F528363FF /* PuzzleParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */; };
 		561BBCC04E486544723CBBAC /* EveningWatch.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */; };
 		620216802AEA97F158610EA3 /* StreakStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5774FF725F3DF08BD5EEF7C4 /* StreakStoreTests.swift */; };
 		767E79AA025682F74302CAD2 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A2D55263215567923DEFB7 /* ClaudeService.swift */; };
@@ -18,6 +20,8 @@
 		9396F8ABD06AC2D1916EE14D /* EveningWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */; };
 		A204E104FB6CEC4ABF27125C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64119E218502AA07DCD824F /* HomeView.swift */; };
 		A5D4D3F67E8B937C9C988DC1 /* SOSView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88CB87A73009753188F8434E /* SOSView.swift */; };
+		AA055E2E2974C43C613AAA19 /* PuzzleParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284BDB766E5F5DE22BC0D4AE /* PuzzleParser.swift */; };
+		D1E4FBDEDA0D7F3535C664B9 /* SOSViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9DB7D3FD84C0583A8EEFE3 /* SOSViewModelTests.swift */; };
 		F77CF9070D5962213375F073 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C033C742C7C718FE0BE18B38 /* Secrets.swift */; };
 		FF2CAFF21F87195F1AA15435 /* Testing.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 65195F33E767D2F728D997A5 /* Testing.framework */; };
 /* End PBXBuildFile section */
@@ -33,7 +37,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		284BDB766E5F5DE22BC0D4AE /* PuzzleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParser.swift; sourceTree = "<group>"; };
 		2CBF1C51BE36D9021EFC272B /* EveningWatch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EveningWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParserTests.swift; sourceTree = "<group>"; };
 		475E5409FF40ECF843C3441F /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		4C41FF414B98E1737BCB2105 /* EveningWatchTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EveningWatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5774FF725F3DF08BD5EEF7C4 /* StreakStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakStoreTests.swift; sourceTree = "<group>"; };
@@ -41,12 +47,14 @@
 		639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EveningWatchApp.swift; sourceTree = "<group>"; };
 		65195F33E767D2F728D997A5 /* Testing.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Testing.framework; path = System/Library/Frameworks/Testing.framework; sourceTree = SDKROOT; };
 		69A4F7E44041D56821E96A6C /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakStore.swift; sourceTree = "<group>"; };
+		7D9DB7D3FD84C0583A8EEFE3 /* SOSViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSViewModelTests.swift; sourceTree = "<group>"; };
 		88CB87A73009753188F8434E /* SOSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSView.swift; sourceTree = "<group>"; };
 		C033C742C7C718FE0BE18B38 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		C0A2D55263215567923DEFB7 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
 		CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = EveningWatch.xcodeproj; sourceTree = "<group>"; };
 		E041BAC605CBCEFFB5FAE982 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSViewModel.swift; sourceTree = "<group>"; };
+		EC0A3A66B4EE1AD0360811D3 /* PuzzleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleTests.swift; sourceTree = "<group>"; };
 		F64119E218502AA07DCD824F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -72,6 +80,7 @@
 				475E5409FF40ECF843C3441F /* HomeViewModel.swift */,
 				E041BAC605CBCEFFB5FAE982 /* NotificationManager.swift */,
 				634CDD89B41E1E2CD88A8B19 /* PuzzleBank.swift */,
+				284BDB766E5F5DE22BC0D4AE /* PuzzleParser.swift */,
 				C033C742C7C718FE0BE18B38 /* Secrets.swift */,
 				88CB87A73009753188F8434E /* SOSView.swift */,
 				E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */,
@@ -111,12 +120,15 @@
 		B06398090D93F834ED19F932 /* EveningWatchTests */ = {
 			isa = PBXGroup;
 			children = (
+				3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */,
+				EC0A3A66B4EE1AD0360811D3 /* PuzzleTests.swift */,
+				7D9DB7D3FD84C0583A8EEFE3 /* SOSViewModelTests.swift */,
 				5774FF725F3DF08BD5EEF7C4 /* StreakStoreTests.swift */,
 			);
 			path = EveningWatchTests;
 			sourceTree = "<group>";
 		};
-		B08964E52F80E2230053CCC5 /* Products */ = {
+		B08964ED2F80E75A0053CCC5 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -184,7 +196,7 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = B08964E52F80E2230053CCC5 /* Products */;
+					ProductGroup = B08964ED2F80E75A0053CCC5 /* Products */;
 					ProjectRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */;
 				},
 			);
@@ -212,6 +224,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1A23DAEB1FD4F65F528363FF /* PuzzleParserTests.swift in Sources */,
+				0C96608FFA90CD2AD4C01B86 /* PuzzleTests.swift in Sources */,
+				D1E4FBDEDA0D7F3535C664B9 /* SOSViewModelTests.swift in Sources */,
 				620216802AEA97F158610EA3 /* StreakStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -226,6 +241,7 @@
 				130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */,
 				8B6ECC6F16DA8FF997CE97A9 /* NotificationManager.swift in Sources */,
 				1810AB157472D711F21E9400 /* PuzzleBank.swift in Sources */,
+				AA055E2E2974C43C613AAA19 /* PuzzleParser.swift in Sources */,
 				A5D4D3F67E8B937C9C988DC1 /* SOSView.swift in Sources */,
 				08EF382A51708D23A7345AA3 /* SOSViewModel.swift in Sources */,
 				F77CF9070D5962213375F073 /* Secrets.swift in Sources */,
