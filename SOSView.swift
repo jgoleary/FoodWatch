@@ -13,13 +13,37 @@ struct SOSView: View {
             Color.appBackground.ignoresSafeArea()
 
             switch vm.step {
+            case .hungerCheck:  hungerCheckStep
             case .trigger:      triggerStep
+            case .foodEntry:    foodEntryStep
+            case .foodGuidance: foodGuidanceStep
             case .intervention: interventionStep
             case .timedOut:     timedOutStep
             case .won:          wonStep
             }
         }
         .preferredColorScheme(.dark)
+    }
+
+    // MARK: - Step 0: Hunger check (placeholder — implemented in Task 4)
+
+    private var hungerCheckStep: some View {
+        Text("Are you actually hungry?")
+            .foregroundStyle(.white)
+    }
+
+    // MARK: - Food entry (placeholder — implemented in Task 4)
+
+    private var foodEntryStep: some View {
+        Text("What are you thinking of eating?")
+            .foregroundStyle(.white)
+    }
+
+    // MARK: - Food guidance (placeholder — implemented in Task 4)
+
+    private var foodGuidanceStep: some View {
+        Text("Food guidance loading…")
+            .foregroundStyle(.white)
     }
 
     // MARK: - Step 1: Trigger picker

@@ -4,7 +4,10 @@ import Foundation
 // MARK: - SOSStep
 
 enum SOSStep {
+    case hungerCheck
     case trigger
+    case foodEntry
+    case foodGuidance
     case intervention
     case timedOut
     case won
@@ -14,7 +17,7 @@ enum SOSStep {
 
 @MainActor
 final class SOSViewModel: ObservableObject {
-    @Published var step: SOSStep = .trigger
+    @Published var step: SOSStep = .hungerCheck
     @Published var selectedTrigger: String? = nil
     @Published var claudeMessage: String = ""
     @Published var isLoadingMessage: Bool = false
@@ -25,6 +28,9 @@ final class SOSViewModel: ObservableObject {
     @Published var secondsRemaining: Int = 180
     @Published var correctAnswers: Int = 0
     @Published var totalAnswered: Int = 0
+    @Published var foodInput: String = ""
+    @Published var foodGuidanceMessage: String = ""
+    @Published var isLoadingFoodGuidance: Bool = false
 
     private var timerTask: Task<Void, Never>?
     private let store: StreakStore
@@ -61,6 +67,41 @@ final class SOSViewModel: ObservableObject {
     }
 
     // MARK: - Actions
+
+    func answerHungry(_ hungry: Bool) {
+        step = hungry ? .foodEntry : .trigger
+    }
+
+    func submitFood() {
+        let trimmed = foodInput.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty else { return }
+        let priorLog = store.foodLog     // capture before appending
+        store.appendFoodLog(trimmed)
+        isLoadingFoodGuidance = true
+        step = .foodGuidance
+
+        Task {
+            let result = try? await ClaudeService.shared.fetchFoodGuidance(
+                food: trimmed,
+                log: priorLog
+            )
+            foodGuidanceMessage = result ?? "Take a breath before you reach for that. Will you feel good about this in the morning?"
+            isLoadingFoodGuidance = false
+        }
+    }
+
+    func changedMind() {
+        selectedTrigger = "Still Hungry"
+        foodInput = ""
+        foodGuidanceMessage = ""
+        startIntervention()
+    }
+
+    func acceptFood() {
+        step = .hungerCheck
+        foodInput = ""
+        foodGuidanceMessage = ""
+    }
 
     func startIntervention() {
         guard let trigger = selectedTrigger else { return }
