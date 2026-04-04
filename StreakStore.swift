@@ -125,6 +125,7 @@ final class StreakStore: ObservableObject {
         streak += 1
         lastCleanDate = Date()
         phaseFlags = PhaseFlags()
+        foodLog = []
         phaseDate = Date()
     }
 
