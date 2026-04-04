@@ -34,3 +34,15 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_UIRequiresFullScreen: YES
         INFOPLIST_KEY_UIStatusBarStyle: UIStatusBarStyleLightContent
+
+  EveningWatchTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: EveningWatchTests
+    dependencies:
+      - target: EveningWatch
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"

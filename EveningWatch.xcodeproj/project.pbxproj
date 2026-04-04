@@ -20,9 +20,20 @@
 		F77CF9070D5962213375F073 /* Secrets.swift in Sources */ = {isa = PBXBuildFile; fileRef = C033C742C7C718FE0BE18B38 /* Secrets.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B0F9D892EBF3260BDB7C9CD2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8ABFCC7D409DE654162EDAB1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 715835D47E7B81353A49EFF7;
+			remoteInfo = EveningWatch;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		2CBF1C51BE36D9021EFC272B /* EveningWatch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EveningWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		475E5409FF40ECF843C3441F /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		4C41FF414B98E1737BCB2105 /* EveningWatchTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EveningWatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		634CDD89B41E1E2CD88A8B19 /* PuzzleBank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleBank.swift; sourceTree = "<group>"; };
 		639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EveningWatchApp.swift; sourceTree = "<group>"; };
 		69A4F7E44041D56821E96A6C /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakStore.swift; sourceTree = "<group>"; };
@@ -59,6 +70,7 @@
 			isa = PBXGroup;
 			children = (
 				02599DEB191CFE4E226B0A9F /* evening-watch */,
+				B06398090D93F834ED19F932 /* EveningWatchTests */,
 				3DD14E04900E22CA428F46E4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -67,11 +79,19 @@
 			isa = PBXGroup;
 			children = (
 				2CBF1C51BE36D9021EFC272B /* EveningWatch.app */,
+				4C41FF414B98E1737BCB2105 /* EveningWatchTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		B02B1E172F80DD3C005B05F2 /* Products */ = {
+		B06398090D93F834ED19F932 /* EveningWatchTests */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = EveningWatchTests;
+			sourceTree = "<group>";
+		};
+		B08964DF2F80E0600053CCC5 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -97,6 +117,24 @@
 			productReference = 2CBF1C51BE36D9021EFC272B /* EveningWatch.app */;
 			productType = "com.apple.product-type.application";
 		};
+		848534943030F72D56B2A389 /* EveningWatchTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2B780DAB892D87DAC367C4F6 /* Build configuration list for PBXNativeTarget "EveningWatchTests" */;
+			buildPhases = (
+				8187DDF838215152BD93ECAF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DA021DCB9C8CAFEBD78CF79A /* PBXTargetDependency */,
+			);
+			name = EveningWatchTests;
+			packageProductDependencies = (
+			);
+			productName = EveningWatchTests;
+			productReference = 4C41FF414B98E1737BCB2105 /* EveningWatchTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -120,13 +158,14 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = B02B1E172F80DD3C005B05F2 /* Products */;
+					ProductGroup = B08964DF2F80E0600053CCC5 /* Products */;
 					ProjectRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */;
 				},
 			);
 			projectRoot = "";
 			targets = (
 				715835D47E7B81353A49EFF7 /* EveningWatch */,
+				848534943030F72D56B2A389 /* EveningWatchTests */,
 			);
 		};
 /* End PBXProject section */
@@ -143,6 +182,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		8187DDF838215152BD93ECAF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		B6D5AD4D2706CC46380051F3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -161,6 +207,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DA021DCB9C8CAFEBD78CF79A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 715835D47E7B81353A49EFF7 /* EveningWatch */;
+			targetProxy = B0F9D892EBF3260BDB7C9CD2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0EAE91867F0CBDCB6E7B8332 /* Release */ = {
@@ -218,6 +272,42 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		39B1F10622A9C99663A9BE14 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jgoleary.EveningWatchTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EveningWatch.app/EveningWatch";
+			};
+			name = Release;
+		};
+		4263663D69DDA9CA2C42A811 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jgoleary.EveningWatchTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EveningWatch.app/EveningWatch";
+			};
+			name = Debug;
 		};
 		4DD153C127126BFC79EF80AE /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -340,6 +430,15 @@
 			buildConfigurations = (
 				E0AF4BB7E3E44C56B6FDB241 /* Debug */,
 				0EAE91867F0CBDCB6E7B8332 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2B780DAB892D87DAC367C4F6 /* Build configuration list for PBXNativeTarget "EveningWatchTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4263663D69DDA9CA2C42A811 /* Debug */,
+				39B1F10622A9C99663A9BE14 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

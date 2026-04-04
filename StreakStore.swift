@@ -27,7 +27,7 @@ struct PhaseFlags: Codable, Equatable {
 final class StreakStore: ObservableObject {
     static let shared = StreakStore()
 
-    private let defaults = UserDefaults.standard
+    let defaults: UserDefaults
 
     private enum Keys {
         static let streak = "streak"
@@ -59,7 +59,8 @@ final class StreakStore: ObservableObject {
         set { defaults.set(newValue, forKey: Keys.phaseDate) }
     }
 
-    private init() {
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         streak = defaults.integer(forKey: Keys.streak)
         if let data = defaults.data(forKey: Keys.phaseFlags),
            let flags = try? JSONDecoder().decode(PhaseFlags.self, from: data) {
