@@ -23,6 +23,8 @@ final class SOSViewModel: ObservableObject {
     @Published var puzzleAnswered: Bool = false
     @Published var selectedAnswer: Int? = nil
     @Published var secondsRemaining: Int = 180
+    @Published var correctAnswers: Int = 0
+    @Published var totalAnswered: Int = 0
 
     private var timerTask: Task<Void, Never>?
     private let store: StreakStore
@@ -43,6 +45,10 @@ final class SOSViewModel: ObservableObject {
 
     var currentPuzzle: Puzzle { puzzles[puzzleIndex] }
     var streak: Int { store.streak }
+    var scorePercent: Int {
+        guard totalAnswered > 0 else { return 0 }
+        return Int(round(Double(correctAnswers) / Double(totalAnswered) * 100))
+    }
 
     /// Phase label derived from current phase progress — used in the Claude prompt.
     var phaseLabel: String {
@@ -89,6 +95,8 @@ final class SOSViewModel: ObservableObject {
         guard !puzzleAnswered else { return }
         selectedAnswer = index
         puzzleAnswered = true
+        totalAnswered += 1
+        if index == currentPuzzle.correctIndex { correctAnswers += 1 }
     }
 
     func nextPuzzle() {

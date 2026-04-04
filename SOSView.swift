@@ -168,9 +168,18 @@ struct SOSView: View {
 
     private var puzzleCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(vm.currentPuzzle.question)
-                .font(.subheadline.bold())
-                .foregroundStyle(.white)
+            HStack {
+                Text(vm.currentPuzzle.question)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.white)
+                Spacer()
+                if vm.totalAnswered > 0 {
+                    Text("\(vm.scorePercent)%")
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(vm.scorePercent >= 70 ? .green : .orange)
+                        .accessibilityLabel("\(vm.scorePercent) percent correct")
+                }
+            }
 
             ForEach(vm.currentPuzzle.options.indices, id: \.self) { i in
                 Button {
@@ -282,6 +291,13 @@ struct SOSView: View {
                 .foregroundStyle(.gray)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
+
+            if vm.totalAnswered > 0 {
+                Text("Puzzle score: \(vm.correctAnswers)/\(vm.totalAnswered) (\(vm.scorePercent)%)")
+                    .font(.subheadline.monospacedDigit())
+                    .foregroundStyle(vm.scorePercent >= 70 ? .green : .orange)
+                    .accessibilityLabel("Puzzle score: \(vm.correctAnswers) of \(vm.totalAnswered), \(vm.scorePercent) percent")
+            }
 
             Spacer()
 
