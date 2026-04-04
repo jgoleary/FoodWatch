@@ -80,7 +80,7 @@ struct HomeView: View {
         Button {
             vm.showSOS = true
         } label: {
-            Text("I'm about to snack")
+            Text("I'm thinking of eating")
                 .font(.headline)
                 .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
@@ -88,7 +88,7 @@ struct HomeView: View {
                 .background(Color.red.opacity(0.85))
                 .clipShape(RoundedRectangle(cornerRadius: 14))
         }
-        .accessibilityLabel("SOS — I'm about to snack")
+        .accessibilityLabel("SOS — I'm thinking of eating")
     }
 
     private var footer: some View {
