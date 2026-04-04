@@ -12,6 +12,7 @@
 		130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E5409FF40ECF843C3441F /* HomeViewModel.swift */; };
 		1810AB157472D711F21E9400 /* PuzzleBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634CDD89B41E1E2CD88A8B19 /* PuzzleBank.swift */; };
 		1A23DAEB1FD4F65F528363FF /* PuzzleParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */; };
+		2D331CF6AEE42D08CEE4BCA1 /* FoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC8787AE4DAA7A370480066 /* FoodEntry.swift */; };
 		561BBCC04E486544723CBBAC /* EveningWatch.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */; };
 		620216802AEA97F158610EA3 /* StreakStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5774FF725F3DF08BD5EEF7C4 /* StreakStoreTests.swift */; };
 		767E79AA025682F74302CAD2 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A2D55263215567923DEFB7 /* ClaudeService.swift */; };
@@ -49,6 +50,7 @@
 		69A4F7E44041D56821E96A6C /* StreakStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakStore.swift; sourceTree = "<group>"; };
 		7D9DB7D3FD84C0583A8EEFE3 /* SOSViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSViewModelTests.swift; sourceTree = "<group>"; };
 		88CB87A73009753188F8434E /* SOSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSView.swift; sourceTree = "<group>"; };
+		9CC8787AE4DAA7A370480066 /* FoodEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEntry.swift; sourceTree = "<group>"; };
 		C033C742C7C718FE0BE18B38 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		C0A2D55263215567923DEFB7 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
 		CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = EveningWatch.xcodeproj; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 				C0A2D55263215567923DEFB7 /* ClaudeService.swift */,
 				CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */,
 				639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */,
+				9CC8787AE4DAA7A370480066 /* FoodEntry.swift */,
 				F64119E218502AA07DCD824F /* HomeView.swift */,
 				475E5409FF40ECF843C3441F /* HomeViewModel.swift */,
 				E041BAC605CBCEFFB5FAE982 /* NotificationManager.swift */,
@@ -128,7 +131,7 @@
 			path = EveningWatchTests;
 			sourceTree = "<group>";
 		};
-		B08964ED2F80E75A0053CCC5 /* Products */ = {
+		B08964EF2F81D35D0053CCC5 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -196,7 +199,7 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = B08964ED2F80E75A0053CCC5 /* Products */;
+					ProductGroup = B08964EF2F81D35D0053CCC5 /* Products */;
 					ProjectRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */;
 				},
 			);
@@ -237,6 +240,7 @@
 			files = (
 				767E79AA025682F74302CAD2 /* ClaudeService.swift in Sources */,
 				9396F8ABD06AC2D1916EE14D /* EveningWatchApp.swift in Sources */,
+				2D331CF6AEE42D08CEE4BCA1 /* FoodEntry.swift in Sources */,
 				A204E104FB6CEC4ABF27125C /* HomeView.swift in Sources */,
 				130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */,
 				8B6ECC6F16DA8FF997CE97A9 /* NotificationManager.swift in Sources */,

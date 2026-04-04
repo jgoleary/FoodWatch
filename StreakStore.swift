@@ -34,6 +34,7 @@ final class StreakStore: ObservableObject {
         static let lastCleanDate = "lastCleanDate"
         static let phaseFlags = "phaseFlags"
         static let phaseDate = "phaseDate"
+        static let foodLog = "foodLog"
     }
 
     @Published private(set) var streak: Int {
@@ -44,6 +45,14 @@ final class StreakStore: ObservableObject {
         didSet {
             if let data = try? JSONEncoder().encode(phaseFlags) {
                 defaults.set(data, forKey: Keys.phaseFlags)
+            }
+        }
+    }
+
+    @Published private(set) var foodLog: [FoodEntry] {
+        didSet {
+            if let data = try? JSONEncoder().encode(foodLog) {
+                defaults.set(data, forKey: Keys.foodLog)
             }
         }
     }
@@ -67,6 +76,12 @@ final class StreakStore: ObservableObject {
             phaseFlags = flags
         } else {
             phaseFlags = PhaseFlags()
+        }
+        if let data = defaults.data(forKey: Keys.foodLog),
+           let log = try? JSONDecoder().decode([FoodEntry].self, from: data) {
+            foodLog = log
+        } else {
+            foodLog = []
         }
     }
 
@@ -94,6 +109,10 @@ final class StreakStore: ObservableObject {
         }
     }
 
+    func appendFoodLog(_ food: String) {
+        foodLog.append(FoodEntry(food: food, time: Date()))
+    }
+
     func markSlip() {
         phaseFlags.slipLogged = true
         streak = 0
@@ -113,6 +132,7 @@ final class StreakStore: ObservableObject {
     func resetPhasesIfNewDay() {
         if let date = phaseDate, Calendar.current.isDateInToday(date) { return }
         phaseFlags = PhaseFlags()
+        foodLog = []
         phaseDate = Date()
     }
 }

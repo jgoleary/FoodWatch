@@ -100,4 +100,38 @@ struct StreakStoreTests {
         store.resetPhasesIfNewDay()
         #expect(store.phaseFlags.kitchenClosed == false)  // reset
     }
+
+    // MARK: - foodLog
+
+    @Test func appendFoodLogAddsEntry() {
+        let store = makeStore()
+        store.appendFoodLog("chips")
+        #expect(store.foodLog.count == 1)
+        #expect(store.foodLog[0].food == "chips")
+    }
+
+    @Test func appendFoodLogAccumulatesEntries() {
+        let store = makeStore()
+        store.appendFoodLog("chips")
+        store.appendFoodLog("ice cream")
+        #expect(store.foodLog.count == 2)
+        #expect(store.foodLog[1].food == "ice cream")
+    }
+
+    @Test func resetPhasesIfNewDayClearsFoodLog() {
+        let store = makeStore()
+        store.appendFoodLog("chips")
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
+        store.defaults.set(yesterday, forKey: StreakStore.Keys.phaseDate)
+        store.resetPhasesIfNewDay()
+        #expect(store.foodLog.isEmpty)
+    }
+
+    @Test func resetPhasesIfNewDay_preservesFoodLogSameDay() {
+        let store = makeStore()
+        store.appendFoodLog("chips")
+        store.defaults.set(Date(), forKey: StreakStore.Keys.phaseDate)
+        store.resetPhasesIfNewDay()
+        #expect(store.foodLog.count == 1)
+    }
 }
