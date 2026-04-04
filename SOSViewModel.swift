@@ -68,16 +68,18 @@ final class SOSViewModel: ObservableObject {
         isLoadingMessage = true
 
         Task {
-            do {
-                let message = try await ClaudeService.shared.fetchSOSMessage(
-                    streak: store.streak,
-                    trigger: trigger,
-                    phase: phaseLabel
-                )
-                claudeMessage = message
-            } catch {
-                claudeMessage = "You've made it this far — \(store.streak) clean nights. This feeling will pass in minutes. Stay strong."
-            }
+            async let messageResult = ClaudeService.shared.fetchSOSMessage(
+                streak: store.streak,
+                trigger: trigger,
+                phase: phaseLabel
+            )
+            async let puzzleResult = ClaudeService.shared.fetchPuzzles()
+
+            let message = try? await messageResult
+            let generated = try? await puzzleResult
+
+            claudeMessage = message ?? "You've made it this far — \(store.streak) clean nights. This feeling will pass in minutes. Stay strong."
+            puzzles = (generated?.isEmpty == false ? generated! : PuzzleBank.all).shuffled()
             isLoadingMessage = false
         }
 
