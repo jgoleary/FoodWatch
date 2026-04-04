@@ -84,6 +84,34 @@ actor ClaudeService {
         return puzzles
     }
 
+    func fetchFoodGuidance(food: String, log: [FoodEntry]) async throws -> String {
+        let timeFormatter: DateFormatter = {
+            let f = DateFormatter()
+            f.dateFormat = "h:mm a"
+            return f
+        }()
+
+        let logText = log.isEmpty
+            ? "none"
+            : log.map { "- \(timeFormatter.string(from: $0.time)): \($0.food)" }.joined(separator: "\n")
+
+        let prompt = """
+        The user of Evening Watch, a late-night accountability app, has just told you they're about to eat: \(food).
+
+        Today's food log:
+        \(logText)
+
+        Write 2-4 sentences. Help them stop and think about whether they'll be happy with this choice in the morning. No shame, no lectures. Be direct and specific to what they said they're about to eat. Mention the prior food log if it adds useful context — otherwise ignore it. Second person, present tense. No em-dashes. No bullet points.
+        """
+
+        let body = ClaudeRequest(
+            model: "claude-haiku-4-5-20251001",
+            max_tokens: 300,
+            messages: [.init(role: "user", content: prompt)]
+        )
+        return try await perform(body)
+    }
+
     // MARK: - Private helpers
 
     private func perform(_ body: ClaudeRequest) async throws -> String {
