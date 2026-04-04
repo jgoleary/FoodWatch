@@ -90,23 +90,26 @@ struct SOSView: View {
                 // Claude message card
                 messageCard
 
-                // Puzzle card
-                puzzleCard
+                // Puzzle card and survived button appear once both fetches complete
+                if !vm.isLoadingMessage {
+                    // Puzzle card
+                    puzzleCard
 
-                // Survived button
-                Button {
-                    vm.markSurvived()
-                } label: {
-                    Text("I didn't snack")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(Color.green.opacity(0.75))
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                    // Survived button
+                    Button {
+                        vm.markSurvived()
+                    } label: {
+                        Text("I didn't snack")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(Color.green.opacity(0.75))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .padding(.bottom, 40)
+                    .accessibilityLabel("I didn't snack — mark as survived")
                 }
-                .padding(.bottom, 40)
-                .accessibilityLabel("I didn't snack — mark as survived")
             }
             .padding(.horizontal, 20)
         }
