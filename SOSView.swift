@@ -25,25 +25,160 @@ struct SOSView: View {
         .preferredColorScheme(.dark)
     }
 
-    // MARK: - Step 0: Hunger check (placeholder — implemented in Task 4)
+    // MARK: - Step 0: Hunger check
 
     private var hungerCheckStep: some View {
-        Text("Are you actually hungry?")
-            .foregroundStyle(.white)
+        VStack(spacing: 24) {
+            Spacer()
+
+            Text("Are you hungry right now?")
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 32)
+
+            VStack(spacing: 12) {
+                Button {
+                    vm.answerHungry(true)
+                } label: {
+                    Text("Yes, I'm hungry")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 16)
+                        .background(Color.white.opacity(0.12))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                }
+                .accessibilityLabel("Yes, I'm hungry")
+
+                Button {
+                    vm.answerHungry(false)
+                } label: {
+                    Text("No, not really")
+                        .font(.subheadline)
+                        .foregroundStyle(.gray)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .background(Color.white.opacity(0.05))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                }
+                .accessibilityLabel("No, not really hungry")
+            }
+            .padding(.horizontal, 20)
+
+            Spacer()
+        }
     }
 
-    // MARK: - Food entry (placeholder — implemented in Task 4)
+    // MARK: - Step 1b: Food entry (hungry path)
 
     private var foodEntryStep: some View {
-        Text("What are you thinking of eating?")
-            .foregroundStyle(.white)
+        VStack(spacing: 24) {
+            Spacer()
+
+            Text("What are you going to eat?")
+                .font(.title2.bold())
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 32)
+
+            TextField("e.g. a bowl of cereal", text: $vm.foodInput)
+                .font(.body)
+                .foregroundStyle(.white)
+                .padding(16)
+                .background(Color.white.opacity(0.08))
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 20)
+
+            Button {
+                vm.submitFood()
+            } label: {
+                Text("Get guidance")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(
+                        vm.foodInput.trimmingCharacters(in: .whitespaces).isEmpty
+                            ? Color.gray.opacity(0.3)
+                            : Color.white.opacity(0.15)
+                    )
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .disabled(vm.foodInput.trimmingCharacters(in: .whitespaces).isEmpty)
+            .padding(.horizontal, 20)
+            .accessibilityLabel("Get guidance on what you're about to eat")
+
+            Spacer()
+        }
     }
 
-    // MARK: - Food guidance (placeholder — implemented in Task 4)
+    // MARK: - Step 1c: Food guidance (hungry path)
 
     private var foodGuidanceStep: some View {
-        Text("Food guidance loading…")
-            .foregroundStyle(.white)
+        VStack(spacing: 20) {
+            Spacer()
+
+            Group {
+                if vm.isLoadingFoodGuidance {
+                    HStack {
+                        ProgressView()
+                            .tint(.white)
+                        Text("Thinking…")
+                            .font(.subheadline)
+                            .foregroundStyle(.gray)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(20)
+                    .background(Color.white.opacity(0.05))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                } else {
+                    Text(vm.foodGuidanceMessage)
+                        .font(.body)
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(20)
+                        .background(Color.white.opacity(0.05))
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                }
+            }
+            .padding(.horizontal, 20)
+
+            if !vm.isLoadingFoodGuidance {
+                VStack(spacing: 12) {
+                    Button {
+                        vm.changedMind()
+                    } label: {
+                        Text("I changed my mind.")
+                            .font(.headline)
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(Color.white.opacity(0.15))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .accessibilityLabel("I changed my mind — start distraction")
+
+                    Button {
+                        vm.acceptFood()
+                        dismiss()
+                    } label: {
+                        Text("It's ok.")
+                            .font(.subheadline)
+                            .foregroundStyle(.gray)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color.white.opacity(0.05))
+                            .clipShape(RoundedRectangle(cornerRadius: 14))
+                    }
+                    .accessibilityLabel("It's ok — go back to home screen")
+                }
+                .padding(.horizontal, 20)
+            }
+
+            Spacer()
+        }
     }
 
     // MARK: - Step 1: Trigger picker
