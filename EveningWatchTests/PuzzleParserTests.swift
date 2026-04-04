@@ -83,4 +83,34 @@ struct PuzzleParserTests {
         #expect(puzzles[0].options.count == 2)
         #expect(puzzles[0].correctIndex == 0)
     }
+
+    @Test func filtersNegativeCorrectIndex() {
+        let json = """
+        [
+          {
+            "question": "Bad puzzle",
+            "options": ["A", "B", "C", "D"],
+            "correctIndex": -1,
+            "explanation": "Negative index should be filtered."
+          }
+        ]
+        """
+        let puzzles = PuzzleParser.parse(json)
+        #expect(puzzles.isEmpty)
+    }
+
+    @Test func filtersEmptyOptions() {
+        let json = """
+        [
+          {
+            "question": "Empty options puzzle",
+            "options": [],
+            "correctIndex": 0,
+            "explanation": "Empty options should be filtered."
+          }
+        ]
+        """
+        let puzzles = PuzzleParser.parse(json)
+        #expect(puzzles.isEmpty)
+    }
 }

@@ -13,8 +13,10 @@ enum PuzzleParser {
     /// Tolerates surrounding text (e.g. Claude preamble before the `[`).
     /// Returns `[]` on any failure — never throws.
     static func parse(_ json: String) -> [Puzzle] {
-        guard let start = json.firstIndex(of: "["),
+        guard let startRange = json.range(of: "[{") ?? json.range(of: "[\n  {") ?? json.range(of: "[\n{"),
               let end = json.lastIndex(of: "]") else { return [] }
+        let start = startRange.lowerBound
+        guard start < end else { return [] }
         let slice = String(json[start...end])
         guard let data = slice.data(using: .utf8),
               let dtos = try? JSONDecoder().decode([DTO].self, from: data),
