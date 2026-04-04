@@ -85,15 +85,9 @@ actor ClaudeService {
     }
 
     func fetchFoodGuidance(food: String, log: [FoodEntry]) async throws -> String {
-        let timeFormatter: DateFormatter = {
-            let f = DateFormatter()
-            f.dateFormat = "h:mm a"
-            return f
-        }()
-
         let logText = log.isEmpty
             ? "none"
-            : log.map { "- \(timeFormatter.string(from: $0.time)): \($0.food)" }.joined(separator: "\n")
+            : log.map { "- \(ClaudeService.foodTimeFormatter.string(from: $0.time)): \($0.food)" }.joined(separator: "\n")
 
         let prompt = """
         The user of Evening Watch, a late-night accountability app, has just told you they're about to eat: \(food).
@@ -134,6 +128,12 @@ actor ClaudeService {
         }
         return text
     }
+
+    private static let foodTimeFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "h:mm a"
+        return f
+    }()
 
     private static let angles: [String] = [
         "Zoom out. Write about who they're becoming over weeks and months — not about tonight specifically.",
