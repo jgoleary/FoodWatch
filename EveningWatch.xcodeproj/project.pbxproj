@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00E2CB5148F3455E71C57EAB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 265774F758576873C382C906 /* Assets.xcassets */; };
 		08EF382A51708D23A7345AA3 /* SOSViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */; };
 		0C96608FFA90CD2AD4C01B86 /* PuzzleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC0A3A66B4EE1AD0360811D3 /* PuzzleTests.swift */; };
 		130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E5409FF40ECF843C3441F /* HomeViewModel.swift */; };
@@ -38,6 +39,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		265774F758576873C382C906 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		284BDB766E5F5DE22BC0D4AE /* PuzzleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParser.swift; sourceTree = "<group>"; };
 		2CBF1C51BE36D9021EFC272B /* EveningWatch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EveningWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParserTests.swift; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 		02599DEB191CFE4E226B0A9F /* evening-watch */ = {
 			isa = PBXGroup;
 			children = (
+				265774F758576873C382C906 /* Assets.xcassets */,
 				C0A2D55263215567923DEFB7 /* ClaudeService.swift */,
 				CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */,
 				639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */,
@@ -131,7 +134,7 @@
 			path = EveningWatchTests;
 			sourceTree = "<group>";
 		};
-		B08964EF2F81D35D0053CCC5 /* Products */ = {
+		B08964F12F81DBBA0053CCC5 /* Products */ = {
 			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
@@ -199,7 +202,7 @@
 			projectDirPath = "";
 			projectReferences = (
 				{
-					ProductGroup = B08964EF2F81D35D0053CCC5 /* Products */;
+					ProductGroup = B08964F12F81DBBA0053CCC5 /* Products */;
 					ProjectRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */;
 				},
 			);
@@ -216,6 +219,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00E2CB5148F3455E71C57EAB /* Assets.xcassets in Resources */,
 				561BBCC04E486544723CBBAC /* EveningWatch.xcodeproj in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -367,7 +371,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Evening Watch";
+				INFOPLIST_KEY_CFBundleDisplayName = FoodWatch;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
@@ -392,7 +396,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Evening Watch";
+				INFOPLIST_KEY_CFBundleDisplayName = FoodWatch;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
