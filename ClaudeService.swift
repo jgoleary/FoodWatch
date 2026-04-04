@@ -85,17 +85,22 @@ actor ClaudeService {
     }
 
     func fetchFoodGuidance(food: String, log: [FoodEntry]) async throws -> String {
+        let now = Date()
+        let timeString = ClaudeService.foodTimeFormatter.string(from: now)
         let logText = log.isEmpty
             ? "none"
             : log.map { "- \(ClaudeService.foodTimeFormatter.string(from: $0.time)): \($0.food)" }.joined(separator: "\n")
+        let angle = ClaudeService.foodAngles.randomElement() ?? ClaudeService.foodAngles[0]
 
         let prompt = """
-        The user of Evening Watch, a late-night accountability app, has just told you they're about to eat: \(food).
+        The user of FoodWatch is about to eat: \(food). The time is \(timeString).
 
         Today's food log:
         \(logText)
 
-        Write 2-4 sentences. Help them stop and think about whether they'll be happy with this choice in the morning. No shame, no lectures. Be direct and specific to what they said they're about to eat. Mention the prior food log if it adds useful context — otherwise ignore it. Second person, present tense. No em-dashes. No bullet points.
+        Approach: \(angle)
+
+        Write 2-4 sentences. No shame, no lectures. Be direct and specific to what they said they're about to eat. Use the current time naturally if it adds context — don't force it. Mention the prior food log only if it genuinely adds something. Second person, present tense. No em-dashes. No bullet points.
         """
 
         let body = ClaudeRequest(
@@ -134,6 +139,16 @@ actor ClaudeService {
         f.dateFormat = "h:mm a"
         return f
     }()
+
+    private static let foodAngles: [String] = [
+        "Ask them what they're actually looking for right now. Is it hunger, or something else — boredom, stress, a reward? Name it directly.",
+        "Be specific about the food. What will eating it actually feel like in 10 minutes? In an hour? Be honest, not dramatic.",
+        "Zoom out to the pattern. This isn't just one choice — it's a vote for who they're becoming. Make that feel real without lecturing.",
+        "Focus on how they'll feel about this choice when they look back on it later today. Not guilt — just honest reflection.",
+        "Acknowledge the moment honestly. Something is pulling them toward the kitchen right now. Help them see what it is before they act.",
+        "Challenge them gently. They opened this app, which means part of them already knows. Speak to that part.",
+        "Make the alternative vivid. What does it feel like to close the kitchen and move on — specifically, right now at this time of day?",
+    ]
 
     private static let angles: [String] = [
         "Zoom out. Write about who they're becoming over weeks and months — not about tonight specifically.",
