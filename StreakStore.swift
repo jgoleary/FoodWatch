@@ -25,7 +25,7 @@ struct PhaseFlags: Codable, Equatable {
 
 @MainActor
 final class StreakStore: ObservableObject {
-    static let shared = StreakStore()
+    nonisolated(unsafe) static let shared = StreakStore()
 
     private let defaults = UserDefaults.standard
 
