@@ -69,6 +69,59 @@ actor ClaudeService {
         return text
     }
 
+    func fetchPuzzles(count: Int = 10) async throws -> [Puzzle] {
+        let prompt = """
+        Generate \(count) multiple-choice quiz puzzles for a late-night distraction game.
+        Mix these categories: vocabulary, analogies, trivia (history or geography), \
+        lateral thinking, odd-one-out.
+
+        Rules:
+        - Exactly 4 options per puzzle
+        - One correct answer (correctIndex is 0-based)
+        - A 1-2 sentence explanation
+        - Vary difficulty — some easy, some challenging
+        - No food, eating, or snacking references
+
+        Return ONLY a JSON array, no other text:
+        [
+          {
+            "question": "...",
+            "options": ["...", "...", "...", "..."],
+            "correctIndex": 0,
+            "explanation": "..."
+          }
+        ]
+        """
+
+        var urlRequest = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
+        urlRequest.httpMethod = "POST"
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        urlRequest.setValue(Secrets.apiKey,     forHTTPHeaderField: "x-api-key")
+        urlRequest.setValue("2023-06-01",       forHTTPHeaderField: "anthropic-version")
+
+        let body = ClaudeRequest(
+            model: "claude-haiku-4-5-20251001",
+            max_tokens: 1500,
+            messages: [.init(role: "user", content: prompt)]
+        )
+        urlRequest.httpBody = try JSONEncoder().encode(body)
+
+        let (data, response) = try await URLSession.shared.data(for: urlRequest)
+
+        if let http = response as? HTTPURLResponse, http.statusCode != 200 {
+            throw ClaudeServiceError.httpError(http.statusCode)
+        }
+
+        let decoded = try JSONDecoder().decode(ClaudeResponse.self, from: data)
+        guard let text = decoded.content.first(where: { $0.type == "text" })?.text else {
+            throw ClaudeServiceError.emptyResponse
+        }
+
+        let puzzles = PuzzleParser.parse(text)
+        if puzzles.isEmpty { throw ClaudeServiceError.emptyResponse }
+        return puzzles
+    }
+
     // MARK: - Private helpers
 
     private func buildPrompt(streak: Int, trigger: String, phase: String) -> String {
