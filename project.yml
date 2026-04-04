@@ -14,6 +14,7 @@ targets:
       - path: .
         excludes:
           - "docs/**"
+          - "EveningWatchTests/**"
           - "Secrets.swift.template"
           - "CLAUDE.md"
           - "INITIAL_PROMPT.md"
@@ -43,6 +44,10 @@ targets:
       - path: EveningWatchTests
     dependencies:
       - target: EveningWatch
+      - sdk: Testing.framework
+        embed: false
     settings:
       base:
         SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_TESTING_SEARCH_PATHS: YES

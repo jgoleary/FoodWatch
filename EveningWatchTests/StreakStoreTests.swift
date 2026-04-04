@@ -1,0 +1,100 @@
+import Testing
+import Foundation
+@testable import EveningWatch
+
+@MainActor
+struct StreakStoreTests {
+
+    // Each test gets its own isolated UserDefaults suite — no shared state.
+    private func makeStore() -> StreakStore {
+        StreakStore(defaults: UserDefaults(suiteName: UUID().uuidString)!)
+    }
+
+    // MARK: - markSlip
+
+    @Test func markSlipResetsStreak() {
+        let store = makeStore()
+        store.markPhaseComplete(.inBed)
+        store.closeOutNight()          // streak becomes 1
+        store.markSlip()
+        #expect(store.streak == 0)
+        #expect(store.phaseFlags.slipLogged == true)
+    }
+
+    // MARK: - closeOutNight
+
+    @Test func closeOutNightIncrementsStreak() {
+        let store = makeStore()
+        store.markPhaseComplete(.inBed)
+        store.closeOutNight()
+        #expect(store.streak == 1)
+        #expect(store.phaseFlags == PhaseFlags())   // all flags reset
+    }
+
+    @Test func closeOutNightNoOpWhenSlipped() {
+        let store = makeStore()
+        store.markPhaseComplete(.inBed)
+        store.markSlip()               // slipLogged = true, streak = 0
+        store.closeOutNight()          // guard fails: slipLogged is true
+        #expect(store.streak == 0)
+    }
+
+    @Test func closeOutNightNoOpWhenNotInBed() {
+        let store = makeStore()
+        let before = store.streak
+        store.closeOutNight()          // guard fails: inBed is false
+        #expect(store.streak == before)
+    }
+
+    @Test func closeOutNightAccumulatesStreak() {
+        let store = makeStore()
+        for _ in 1...3 {
+            store.markPhaseComplete(.inBed)
+            store.closeOutNight()
+        }
+        #expect(store.streak == 3)
+    }
+
+    // MARK: - markPhaseComplete / unmarkPhaseComplete
+
+    @Test func markAndUnmarkPhase() {
+        let store = makeStore()
+        store.markPhaseComplete(.kitchenClosed)
+        #expect(store.phaseFlags.kitchenClosed == true)
+        store.unmarkPhaseComplete(.kitchenClosed)
+        #expect(store.phaseFlags.kitchenClosed == false)
+    }
+
+    @Test func markAllPhases() {
+        let store = makeStore()
+        for phase in Phase.allCases {
+            store.markPhaseComplete(phase)
+        }
+        #expect(store.phaseFlags.kitchenClosed == true)
+        #expect(store.phaseFlags.teethBrushed  == true)
+        #expect(store.phaseFlags.laptopLocked  == true)
+        #expect(store.phaseFlags.atPiano       == true)
+        #expect(store.phaseFlags.inBed         == true)
+    }
+
+    // MARK: - resetPhasesIfNewDay
+
+    @Test func resetPhasesIfNewDay_preservesFlagsOnSameDay() {
+        let store = makeStore()
+        // Simulate that phases were set today by writing today's date to the
+        // same defaults suite under the key the method reads.
+        store.defaults.set(Date(), forKey: "phaseDate")
+        store.markPhaseComplete(.kitchenClosed)
+        store.resetPhasesIfNewDay()
+        #expect(store.phaseFlags.kitchenClosed == true)  // unchanged
+    }
+
+    @Test func resetPhasesIfNewDay_resetsFlagsOnNewDay() {
+        let store = makeStore()
+        let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
+        store.defaults.set(yesterday, forKey: "phaseDate")
+        store.markPhaseComplete(.kitchenClosed)
+        store.resetPhasesIfNewDay()
+        #expect(store.phaseFlags.kitchenClosed == false)  // reset
+    }
+}
