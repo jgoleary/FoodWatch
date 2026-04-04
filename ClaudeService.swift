@@ -124,7 +124,7 @@ actor ClaudeService {
             return f.string(from: Date())
         }()
 
-        let angle = ClaudeService.angles.randomElement()!
+        let angle = ClaudeService.angles.randomElement() ?? ClaudeService.angles[0]
 
         return """
         You are the voice of Evening Watch, a late-night accountability app. The user is standing in their kitchen at \(timeString), about to eat something they don't want to eat.
