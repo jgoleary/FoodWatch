@@ -49,7 +49,7 @@ struct SOSView: View {
                         .background(Color.white.opacity(0.12))
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
-                .accessibilityLabel("Yes, I'm hungry")
+                .accessibilityLabel("Yes, I'm hungry — continue to food entry")
 
                 Button {
                     vm.answerHungry(false)
@@ -62,7 +62,7 @@ struct SOSView: View {
                         .background(Color.white.opacity(0.05))
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
-                .accessibilityLabel("No, not really hungry")
+                .accessibilityLabel("No, not really — skip to trigger screen")
             }
             .padding(.horizontal, 20)
 
@@ -85,6 +85,9 @@ struct SOSView: View {
             TextField("e.g. a bowl of cereal", text: $vm.foodInput)
                 .font(.body)
                 .foregroundStyle(.white)
+                .tint(.white)
+                .submitLabel(.done)
+                .onSubmit { vm.submitFood() }
                 .padding(16)
                 .background(Color.white.opacity(0.08))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -106,8 +109,9 @@ struct SOSView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 14))
             }
             .disabled(vm.foodInput.trimmingCharacters(in: .whitespaces).isEmpty)
-            .padding(.horizontal, 20)
             .accessibilityLabel("Get guidance on what you're about to eat")
+            .accessibilityHint("Enter a food first")
+            .padding(.horizontal, 20)
 
             Spacer()
         }
@@ -116,34 +120,33 @@ struct SOSView: View {
     // MARK: - Step 1c: Food guidance (hungry path)
 
     private var foodGuidanceStep: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 32) {
             Spacer()
 
-            Group {
-                if vm.isLoadingFoodGuidance {
-                    HStack {
-                        ProgressView()
-                            .tint(.white)
-                        Text("Thinking…")
-                            .font(.subheadline)
-                            .foregroundStyle(.gray)
-                    }
-                    .frame(maxWidth: .infinity)
+            if vm.isLoadingFoodGuidance {
+                HStack {
+                    ProgressView()
+                        .tint(.white)
+                    Text("Thinking…")
+                        .font(.subheadline)
+                        .foregroundStyle(.gray)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(20)
+                .background(Color.white.opacity(0.05))
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .padding(.horizontal, 20)
+            } else {
+                Text(vm.foodGuidanceMessage)
+                    .font(.body)
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(20)
                     .background(Color.white.opacity(0.05))
                     .clipShape(RoundedRectangle(cornerRadius: 16))
-                } else {
-                    Text(vm.foodGuidanceMessage)
-                        .font(.body)
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(20)
-                        .background(Color.white.opacity(0.05))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-                }
+                    .padding(.horizontal, 20)
             }
-            .padding(.horizontal, 20)
 
             if !vm.isLoadingFoodGuidance {
                 VStack(spacing: 12) {
