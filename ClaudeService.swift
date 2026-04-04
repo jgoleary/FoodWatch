@@ -42,31 +42,12 @@ actor ClaudeService {
 
     func fetchSOSMessage(streak: Int, trigger: String, phase: String) async throws -> String {
         let prompt = buildPrompt(streak: streak, trigger: trigger, phase: phase)
-
-        var urlRequest = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
-        urlRequest.httpMethod = "POST"
-        urlRequest.setValue("application/json",   forHTTPHeaderField: "Content-Type")
-        urlRequest.setValue(Secrets.apiKey,        forHTTPHeaderField: "x-api-key")
-        urlRequest.setValue("2023-06-01",          forHTTPHeaderField: "anthropic-version")
-
         let body = ClaudeRequest(
             model: "claude-haiku-4-5-20251001",
             max_tokens: 300,
             messages: [.init(role: "user", content: prompt)]
         )
-        urlRequest.httpBody = try JSONEncoder().encode(body)
-
-        let (data, response) = try await URLSession.shared.data(for: urlRequest)
-
-        if let http = response as? HTTPURLResponse, http.statusCode != 200 {
-            throw ClaudeServiceError.httpError(http.statusCode)
-        }
-
-        let decoded = try JSONDecoder().decode(ClaudeResponse.self, from: data)
-        guard let text = decoded.content.first(where: { $0.type == "text" })?.text else {
-            throw ClaudeServiceError.emptyResponse
-        }
-        return text
+        return try await perform(body)
     }
 
     func fetchPuzzles(count: Int = 10) async throws -> [Puzzle] {
@@ -92,18 +73,25 @@ actor ClaudeService {
           }
         ]
         """
-
-        var urlRequest = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
-        urlRequest.httpMethod = "POST"
-        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        urlRequest.setValue(Secrets.apiKey,     forHTTPHeaderField: "x-api-key")
-        urlRequest.setValue("2023-06-01",       forHTTPHeaderField: "anthropic-version")
-
         let body = ClaudeRequest(
             model: "claude-haiku-4-5-20251001",
             max_tokens: 1500,
             messages: [.init(role: "user", content: prompt)]
         )
+        let text = try await perform(body)
+        let puzzles = PuzzleParser.parse(text)
+        if puzzles.isEmpty { throw ClaudeServiceError.emptyResponse }
+        return puzzles
+    }
+
+    // MARK: - Private helpers
+
+    private func perform(_ body: ClaudeRequest) async throws -> String {
+        var urlRequest = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
+        urlRequest.httpMethod = "POST"
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        urlRequest.setValue(Secrets.apiKey,     forHTTPHeaderField: "x-api-key")
+        urlRequest.setValue("2023-06-01",       forHTTPHeaderField: "anthropic-version")
         urlRequest.httpBody = try JSONEncoder().encode(body)
 
         let (data, response) = try await URLSession.shared.data(for: urlRequest)
@@ -116,13 +104,8 @@ actor ClaudeService {
         guard let text = decoded.content.first(where: { $0.type == "text" })?.text else {
             throw ClaudeServiceError.emptyResponse
         }
-
-        let puzzles = PuzzleParser.parse(text)
-        if puzzles.isEmpty { throw ClaudeServiceError.emptyResponse }
-        return puzzles
+        return text
     }
-
-    // MARK: - Private helpers
 
     private func buildPrompt(streak: Int, trigger: String, phase: String) -> String {
         let timeString: String = {
