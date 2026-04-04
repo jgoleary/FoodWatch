@@ -153,7 +153,7 @@ struct SOSView: View {
                     Button {
                         vm.changedMind()
                     } label: {
-                        Text("I changed my mind.")
+                        Text("Help me reconsider.")
                             .font(.headline)
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -161,13 +161,13 @@ struct SOSView: View {
                             .background(Color.white.opacity(0.15))
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
-                    .accessibilityLabel("I changed my mind — start distraction")
+                    .accessibilityLabel("Help me reconsider — start distraction")
 
                     Button {
                         vm.acceptFood()
                         dismiss()
                     } label: {
-                        Text("It's ok.")
+                        Text("Yeah, this is what I want.")
                             .font(.subheadline)
                             .foregroundStyle(.gray)
                             .frame(maxWidth: .infinity)
@@ -175,7 +175,7 @@ struct SOSView: View {
                             .background(Color.white.opacity(0.05))
                             .clipShape(RoundedRectangle(cornerRadius: 14))
                     }
-                    .accessibilityLabel("It's ok — go back to home screen")
+                    .accessibilityLabel("Yeah, this is what I want — go back to home screen")
                 }
                 .padding(.horizontal, 20)
             }
