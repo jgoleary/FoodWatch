@@ -76,7 +76,7 @@ struct SOSViewModelTests {
         let vm = SOSViewModel()
         let before = vm.puzzleIndex
         vm.nextPuzzle()
-        #expect(vm.puzzleIndex == before + 1)
+        #expect(vm.puzzleIndex == (before + 1) % vm.puzzles.count)
     }
 
     @Test func nextPuzzleWrapsAtEnd() {
