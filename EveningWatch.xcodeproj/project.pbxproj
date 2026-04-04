@@ -10,6 +10,7 @@
 		08EF382A51708D23A7345AA3 /* SOSViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */; };
 		130FE28FF282DBBEEC0BE69C /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 475E5409FF40ECF843C3441F /* HomeViewModel.swift */; };
 		1810AB157472D711F21E9400 /* PuzzleBank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 634CDD89B41E1E2CD88A8B19 /* PuzzleBank.swift */; };
+		561BBCC04E486544723CBBAC /* EveningWatch.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */; };
 		767E79AA025682F74302CAD2 /* ClaudeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A2D55263215567923DEFB7 /* ClaudeService.swift */; };
 		7B75C2C71B9114EBFBE63311 /* StreakStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69A4F7E44041D56821E96A6C /* StreakStore.swift */; };
 		8B6ECC6F16DA8FF997CE97A9 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = E041BAC605CBCEFFB5FAE982 /* NotificationManager.swift */; };
@@ -28,6 +29,7 @@
 		88CB87A73009753188F8434E /* SOSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSView.swift; sourceTree = "<group>"; };
 		C033C742C7C718FE0BE18B38 /* Secrets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secrets.swift; sourceTree = "<group>"; };
 		C0A2D55263215567923DEFB7 /* ClaudeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeService.swift; sourceTree = "<group>"; };
+		CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = EveningWatch.xcodeproj; sourceTree = "<group>"; };
 		E041BAC605CBCEFFB5FAE982 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
 		E5E54151A73952CB2F3B89B7 /* SOSViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SOSViewModel.swift; sourceTree = "<group>"; };
 		F64119E218502AA07DCD824F /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
@@ -38,6 +40,7 @@
 			isa = PBXGroup;
 			children = (
 				C0A2D55263215567923DEFB7 /* ClaudeService.swift */,
+				CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */,
 				639050CA9FDB30D318F5CB36 /* EveningWatchApp.swift */,
 				F64119E218502AA07DCD824F /* HomeView.swift */,
 				475E5409FF40ECF843C3441F /* HomeViewModel.swift */,
@@ -68,6 +71,11 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		B02B1E172F80DD3C005B05F2 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -76,6 +84,7 @@
 			buildConfigurationList = ECB9E9F6D41F3E8FBD91F811 /* Build configuration list for PBXNativeTarget "EveningWatch" */;
 			buildPhases = (
 				B6D5AD4D2706CC46380051F3 /* Sources */,
+				705E32D3C0772DA0FFB5A14F /* Resources */,
 			);
 			buildRules = (
 			);
@@ -96,8 +105,6 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
 			};
 			buildConfigurationList = 0882E7A3AC1F5B1112AFA613 /* Build configuration list for PBXProject "EveningWatch" */;
 			developmentRegion = en;
@@ -111,12 +118,29 @@
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3DD14E04900E22CA428F46E4 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = B02B1E172F80DD3C005B05F2 /* Products */;
+					ProjectRef = CCF344AEC3F2EADC9877BD38 /* EveningWatch.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				715835D47E7B81353A49EFF7 /* EveningWatch */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		705E32D3C0772DA0FFB5A14F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				561BBCC04E486544723CBBAC /* EveningWatch.xcodeproj in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		B6D5AD4D2706CC46380051F3 /* Sources */ = {
@@ -204,6 +228,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Evening Watch";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -228,6 +253,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Evening Watch";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
