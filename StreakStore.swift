@@ -29,7 +29,7 @@ final class StreakStore: ObservableObject {
 
     let defaults: UserDefaults
 
-    private enum Keys {
+    enum Keys {
         static let streak = "streak"
         static let lastCleanDate = "lastCleanDate"
         static let phaseFlags = "phaseFlags"

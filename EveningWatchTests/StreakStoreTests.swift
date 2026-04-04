@@ -67,6 +67,9 @@ struct StreakStoreTests {
 
     @Test func markAllPhases() {
         let store = makeStore()
+        // Note: markPhaseComplete(.atPiano) calls NotificationManager.shared.cancelPianoFollowUp().
+        // In the simulator this is a no-op (no notification permissions granted in tests),
+        // but be aware of this side effect if notification infrastructure changes.
         for phase in Phase.allCases {
             store.markPhaseComplete(phase)
         }
@@ -83,7 +86,7 @@ struct StreakStoreTests {
         let store = makeStore()
         // Simulate that phases were set today by writing today's date to the
         // same defaults suite under the key the method reads.
-        store.defaults.set(Date(), forKey: "phaseDate")
+        store.defaults.set(Date(), forKey: StreakStore.Keys.phaseDate)
         store.markPhaseComplete(.kitchenClosed)
         store.resetPhasesIfNewDay()
         #expect(store.phaseFlags.kitchenClosed == true)  // unchanged
@@ -92,7 +95,7 @@ struct StreakStoreTests {
     @Test func resetPhasesIfNewDay_resetsFlagsOnNewDay() {
         let store = makeStore()
         let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date())!
-        store.defaults.set(yesterday, forKey: "phaseDate")
+        store.defaults.set(yesterday, forKey: StreakStore.Keys.phaseDate)
         store.markPhaseComplete(.kitchenClosed)
         store.resetPhasesIfNewDay()
         #expect(store.phaseFlags.kitchenClosed == false)  // reset
