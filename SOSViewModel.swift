@@ -33,6 +33,7 @@ final class SOSViewModel: ObservableObject {
     @Published var isLoadingFoodGuidance: Bool = false
 
     private var timerTask: Task<Void, Never>?
+    private var foodGuidanceTask: Task<Void, Never>?
     private let store: StreakStore
     private var cancellables = Set<AnyCancellable>()
 
@@ -45,6 +46,7 @@ final class SOSViewModel: ObservableObject {
 
     deinit {
         timerTask?.cancel()
+        foodGuidanceTask?.cancel()
     }
 
     // MARK: - Computed
@@ -80,18 +82,24 @@ final class SOSViewModel: ObservableObject {
         isLoadingFoodGuidance = true
         step = .foodGuidance
 
-        Task {
+        foodGuidanceTask = Task {
+            defer { isLoadingFoodGuidance = false }
+            guard !Task.isCancelled else { return }
             let result = try? await ClaudeService.shared.fetchFoodGuidance(
                 food: trimmed,
                 log: priorLog
             )
+            guard !Task.isCancelled else { return }
             foodGuidanceMessage = result ?? "Take a breath before you reach for that. Will you feel good about this in the morning?"
-            isLoadingFoodGuidance = false
         }
     }
 
+    // Synthetic trigger used when the user changes their mind after seeing food guidance.
+    private static let stillHungryTrigger = "Still Hungry"
+
     func changedMind() {
-        selectedTrigger = "Still Hungry"
+        foodGuidanceTask?.cancel()
+        selectedTrigger = SOSViewModel.stillHungryTrigger
         foodInput = ""
         foodGuidanceMessage = ""
         startIntervention()
