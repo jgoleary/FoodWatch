@@ -30,9 +30,9 @@ final class SOSViewModel: ObservableObject {
     private let store: StreakStore
     private var cancellables = Set<AnyCancellable>()
 
-    init(store: StreakStore = .shared) {
-        self.store = store
-        store.objectWillChange
+    init() {
+        self.store = StreakStore.shared
+        StreakStore.shared.objectWillChange
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &cancellables)
     }
