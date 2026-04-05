@@ -41,7 +41,7 @@
 /* Begin PBXFileReference section */
 		265774F758576873C382C906 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		284BDB766E5F5DE22BC0D4AE /* PuzzleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParser.swift; sourceTree = "<group>"; };
-		2CBF1C51BE36D9021EFC272B /* EveningWatch.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EveningWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2CBF1C51BE36D9021EFC272B /* EveningWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EveningWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D64C45D5AF888382818B0AF /* PuzzleParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleParserTests.swift; sourceTree = "<group>"; };
 		475E5409FF40ECF843C3441F /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		4C41FF414B98E1737BCB2105 /* EveningWatchTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EveningWatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -370,6 +370,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6L8EAM5UXF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = FoodWatch;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -395,6 +396,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 6L8EAM5UXF;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = FoodWatch;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
