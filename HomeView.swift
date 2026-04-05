@@ -67,7 +67,7 @@ struct HomeView: View {
                     guard item.status != .pending else { return }
                     vm.confirmPhase(item.phase)
                 }
-                if item.phase != .inBed {
+                if item.phase != Phase.allCases.last {
                     Divider().background(.white.opacity(0.08))
                 }
             }

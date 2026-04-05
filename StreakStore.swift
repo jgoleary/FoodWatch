@@ -3,6 +3,7 @@ import Foundation
 // MARK: - Phase enum
 
 enum Phase: String, CaseIterable, Codable {
+    case dinnerDone
     case kitchenClosed
     case teethBrushed
     case laptopLocked
@@ -13,6 +14,7 @@ enum Phase: String, CaseIterable, Codable {
 // MARK: - PhaseFlags
 
 struct PhaseFlags: Codable, Equatable {
+    var dinnerDone: Bool = false
     var kitchenClosed: Bool = false
     var teethBrushed: Bool = false
     var laptopLocked: Bool = false
@@ -89,6 +91,7 @@ final class StreakStore: ObservableObject {
 
     func markPhaseComplete(_ phase: Phase) {
         switch phase {
+        case .dinnerDone:     phaseFlags.dinnerDone = true
         case .kitchenClosed:  phaseFlags.kitchenClosed = true
         case .teethBrushed:   phaseFlags.teethBrushed = true
         case .laptopLocked:   phaseFlags.laptopLocked = true
@@ -101,6 +104,7 @@ final class StreakStore: ObservableObject {
 
     func unmarkPhaseComplete(_ phase: Phase) {
         switch phase {
+        case .dinnerDone:    phaseFlags.dinnerDone    = false
         case .kitchenClosed: phaseFlags.kitchenClosed = false
         case .teethBrushed:  phaseFlags.teethBrushed  = false
         case .laptopLocked:  phaseFlags.laptopLocked  = false
@@ -114,6 +118,7 @@ final class StreakStore: ObservableObject {
     }
 
     func markSlip() {
+        guard phaseFlags.dinnerDone else { return }
         phaseFlags.slipLogged = true
         streak = 0
     }

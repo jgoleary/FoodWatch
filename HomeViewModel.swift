@@ -39,6 +39,7 @@ final class HomeViewModel: ObservableObject {
     /// The first incomplete phase — what the user should do next.
     var currentPhase: Phase {
         let f = store.phaseFlags
+        if !f.dinnerDone    { return .dinnerDone    }
         if !f.kitchenClosed { return .kitchenClosed }
         if !f.teethBrushed  { return .teethBrushed  }
         if !f.laptopLocked  { return .laptopLocked  }
@@ -56,6 +57,8 @@ final class HomeViewModel: ObservableObject {
         }
 
         return [
+            PhaseItem(phase: .dinnerDone,    icon: "fork.knife.circle",    name: "Dinner Done",    time: "by 8:00 PM",
+                      status: status(for: .dinnerDone,    isDone: f.dinnerDone)),
             PhaseItem(phase: .kitchenClosed, icon: "fork.knife",           name: "Kitchen Closed", time: "9:00 PM",
                       status: status(for: .kitchenClosed, isDone: f.kitchenClosed)),
             PhaseItem(phase: .teethBrushed,  icon: "mouth.fill",           name: "Brush Teeth",    time: "9:10 PM",
@@ -73,6 +76,7 @@ final class HomeViewModel: ObservableObject {
         let flags = store.phaseFlags
         let isDone: Bool
         switch phase {
+        case .dinnerDone:    isDone = flags.dinnerDone
         case .kitchenClosed: isDone = flags.kitchenClosed
         case .teethBrushed:  isDone = flags.teethBrushed
         case .laptopLocked:  isDone = flags.laptopLocked

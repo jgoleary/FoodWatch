@@ -61,10 +61,11 @@ final class SOSViewModel: ObservableObject {
     /// Phase label derived from current phase progress — used in the Claude prompt.
     var phaseLabel: String {
         let f = store.phaseFlags
+        if !f.dinnerDone    { return "dinnertime"      }
         if !f.kitchenClosed { return "kitchen cleanup" }
-        if !f.teethBrushed  { return "brushing teeth" }
-        if !f.laptopLocked  { return "couch time" }
-        if !f.atPiano       { return "piano" }
+        if !f.teethBrushed  { return "brushing teeth"  }
+        if !f.laptopLocked  { return "couch time"      }
+        if !f.atPiano       { return "piano"            }
         return "wind-down"
     }
 

@@ -12,13 +12,26 @@ struct StreakStoreTests {
 
     // MARK: - markSlip
 
-    @Test func markSlipResetsStreak() {
+    @Test func markSlip_afterDinnerDone_resetsStreak() {
         let store = makeStore()
+        store.markPhaseComplete(.dinnerDone)
         store.markPhaseComplete(.inBed)
         store.closeOutNight()          // streak becomes 1
+        store.markPhaseComplete(.dinnerDone)
         store.markSlip()
         #expect(store.streak == 0)
         #expect(store.phaseFlags.slipLogged == true)
+    }
+
+    @Test func markSlip_beforeDinnerDone_doesNothing() {
+        let store = makeStore()
+        store.markPhaseComplete(.dinnerDone)
+        store.markPhaseComplete(.inBed)
+        store.closeOutNight()          // streak becomes 1
+        // dinnerDone is reset by closeOutNight — slip is pre-dinner
+        store.markSlip()
+        #expect(store.streak == 1)
+        #expect(store.phaseFlags.slipLogged == false)
     }
 
     // MARK: - closeOutNight
@@ -33,8 +46,9 @@ struct StreakStoreTests {
 
     @Test func closeOutNightNoOpWhenSlipped() {
         let store = makeStore()
+        store.markPhaseComplete(.dinnerDone)
         store.markPhaseComplete(.inBed)
-        store.markSlip()               // slipLogged = true, streak = 0
+        store.markSlip()               // dinnerDone=true: slipLogged = true, streak = 0
         store.closeOutNight()          // guard fails: slipLogged is true
         #expect(store.streak == 0)
     }
